@@ -11,9 +11,10 @@ import static io.restassured.RestAssured.given;
 
 public class WeatherAPIRequestBuilder {
     static String apiKey = "999dd2f00480836cdfa53b4a11318e0a";
+    static String stationId;
     //Register API Request
     public static Response registerStationResponse(String externalID, String Name, double roundedLatitude, double roundedLongitude, int altitude100s) {
-        return given().
+        Response response = given().
                 baseUri(WeatherBaseUrl).
                 basePath("/stations").
                 queryParam("appid", apiKey).
@@ -24,8 +25,9 @@ public class WeatherAPIRequestBuilder {
                 then().
                 log().all().
                 extract().response();
-        //apiKey =
-        //return response;
+        stationId = response.jsonPath().getString("ID");
+
+        return response;
     }
 
     public static Response getRegisteredStationsResponse() {
@@ -42,6 +44,20 @@ public class WeatherAPIRequestBuilder {
                 .response();
 
         return response;
+    }
+
+    public static Response updateStationResponse(String Name, double roundedLatitude, double roundedLongitude, int altitude100s, String externalID) {
+        return given().
+                baseUri(WeatherBaseUrl).
+                basePath("/stations/" + stationId).
+                queryParam("appid", apiKey).
+                contentType("application/json").
+                body(updateStationPayload(Name, roundedLatitude, roundedLongitude, altitude100s, externalID)).
+                log().all().
+                put().
+                then().
+                log().all().
+                extract().response();
     }
 
 

@@ -19,4 +19,14 @@ public class WeatherAPIPayloadBuilder {
 
         return jsonObject;
     }
+    public static JSONObject updateStationPayload(String Name, double roundedLatitude, double roundedLongitude, int altitude100s, String externalID) {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("external_id", externalID);
+        jsonObject.put("name", Name);
+        jsonObject.put("latitude", roundedLatitude);
+        jsonObject.put("longitude", roundedLongitude);
+        jsonObject.put("altitude", altitude100s);
+
+        return jsonObject;
+    }
 }
