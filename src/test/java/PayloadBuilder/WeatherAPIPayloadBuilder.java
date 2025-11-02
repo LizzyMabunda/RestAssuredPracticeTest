@@ -4,6 +4,47 @@ import org.json.simple.JSONObject;
 
 public class WeatherAPIPayloadBuilder {
 
+    public static JSONObject registerStBlankExternalIDPayload(String Name, double roundedLatitude, double roundedLongitude, int altitude100s) {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("external_id", " ");
+        jsonObject.put("name", Name);
+        jsonObject.put("latitude", roundedLatitude);
+        jsonObject.put("longitude", roundedLongitude);
+        jsonObject.put("altitude", altitude100s);
+
+        return jsonObject;
+    }
+    public static JSONObject registerStBlankNamePayload(String externalID, double roundedLatitude, double roundedLongitude, int altitude100s) {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("external_id", externalID);
+        jsonObject.put("name", "");
+        jsonObject.put("latitude", roundedLatitude);
+        jsonObject.put("longitude", roundedLongitude);
+        jsonObject.put("altitude", altitude100s);
+
+        return jsonObject;
+    }
+    public static JSONObject registerStBlankExternalIDAndNamePayload( double roundedLatitude, double roundedLongitude, int altitude100s) {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("external_id", "");
+        jsonObject.put("name", "");
+        jsonObject.put("latitude", roundedLatitude);
+        jsonObject.put("longitude", roundedLongitude);
+        jsonObject.put("altitude", altitude100s);
+
+        return jsonObject;
+    }
+    public static JSONObject registerStationWithoutLatitudePayload(String externalID, String Name, double roundedLongitude, int altitude100s) {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("external_id", externalID);
+        jsonObject.put("name", Name);
+        jsonObject.put("latitude", " ");
+        jsonObject.put("longitude", roundedLongitude);
+        jsonObject.put("altitude", altitude100s);
+
+        return jsonObject;
+    }
+
     public static JSONObject registerStationPayload(String externalID, String Name, double roundedLatitude, double roundedLongitude, int altitude100s) {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("external_id", externalID);
@@ -19,13 +60,28 @@ public class WeatherAPIPayloadBuilder {
 
         return jsonObject;
     }
-    public static JSONObject updateStationPayload(String Name, double roundedLatitude, double roundedLongitude, int altitude100s, String externalID) {
+    public static JSONObject updateStationPayload(String UpdatedName, double roundedLatitude, double roundedLongitude, int altitude100s, String externalID) {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("external_id", externalID);
-        jsonObject.put("name", Name);
+        jsonObject.put("name", UpdatedName);
         jsonObject.put("latitude", roundedLatitude);
         jsonObject.put("longitude", roundedLongitude);
         jsonObject.put("altitude", altitude100s);
+
+        return jsonObject;
+    }
+    public static JSONObject deleteStationPayload(){
+        JSONObject jsonObject = new JSONObject();
+
+        return jsonObject;
+    }
+    public static JSONObject confirmDeletionPayload(){
+        JSONObject jsonObject = new JSONObject();
+
+        return jsonObject;
+    }
+    public static JSONObject deleteNonExistingStationPayload(){
+        JSONObject jsonObject = new JSONObject();
 
         return jsonObject;
     }

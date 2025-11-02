@@ -13,6 +13,7 @@ public class generateTestData {
 
     public static String externalID =faker.letterify("WeatherEXT-") + faker.number().digits(4);
     public static String Name=faker.address().cityName() + "-St";
+    public static String UpdatedName=faker.address().cityName() + "-St";
     public static double latitude = Double.parseDouble(faker.address().latitude());
     public static double roundedLatitude = Math.round(latitude * 100.0) / 100.0;
     public static double longitude = Double.parseDouble(faker.address().longitude());
