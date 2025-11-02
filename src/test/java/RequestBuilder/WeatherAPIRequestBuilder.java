@@ -114,6 +114,20 @@ public class WeatherAPIRequestBuilder {
                 log().all().
                 extract().response();
     }
+    public static Response updateNonExistingStationResponse(String Name, double roundedLatitude, double roundedLongitude, int altitude100s, String externalID) {
+        String nonExistingId = "69037511cbd4230001c";
+        return given().
+                baseUri(WeatherBaseUrl).
+                basePath("/stations/" + nonExistingId).
+                queryParam("appid", apiKey).
+                contentType("application/json").
+                body(updateStationPayload(Name, roundedLatitude, roundedLongitude, altitude100s, externalID)).
+                log().all().
+                put().
+                then().
+                log().all().
+                extract().response();
+    }
 
     public static Response deleteStationResponse() {
         return given().

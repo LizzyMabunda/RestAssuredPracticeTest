@@ -20,16 +20,5 @@ public class generateTestData {
     public static double roundedLongitude = Math.round(longitude * 100.0) / 100.0;
     public static double altitude = 90 + (200 + 90) * random.nextDouble();
     public static int altitude100s = Math.toIntExact(round(altitude / 100) * 100);
-    //double altitude10s = Math.round(altitude / 10) * 10;
 
-    //public static String email = firstName+"."+lastName + "@gmail.com";
-
-   public static String newFirstName=faker.name().firstName();
-   public static String newLastName=faker.name().lastName();
-   public static String fullName = newFirstName + " " + newLastName;
-
-    public static String password =faker.internet().password(8, 16, true, true, true);
-
-   // @Test public void generateData() {
-   // System.out.println(fullName);}
 }

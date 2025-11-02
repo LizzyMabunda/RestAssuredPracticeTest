@@ -117,8 +117,20 @@ public class WeatherAPITests {
                 body("longitude",equalTo((float) roundedLongitude)).
                 body("altitude",equalTo(altitude100s));
     }
-    @Description("As a user i want to be able to delete a registered station at weather API")
+    @Description("As a user i want to assert that when update non existing station on weather API error message is displayed")
     @Test(dependsOnMethods = "updateRegisteredStationTests")
+    public void updateNonExistingStationTest() {
+       // RestAssured.defaultParser = Parser.JSON;
+        updateNonExistingStationResponse(UpdatedName,roundedLatitude,roundedLongitude, altitude100s,externalID).
+                then().
+                log().all().
+                assertThat().
+                statusCode(bad_request_status_code).
+                body("code",notNullValue()).
+                body("message",equalTo("Station id not valid"));
+    }
+    @Description("As a user i want to be able to delete a registered station at weather API")
+    @Test(dependsOnMethods = "updateNonExistingStationTest")
     //@Test
     public void deleteRegisteredStationTests() {
         deleteStationResponse().
