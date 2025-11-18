@@ -20,5 +20,11 @@ public class generateTestData {
     public static double roundedLongitude = Math.round(longitude * 100.0) / 100.0;
     public static double altitude = 90 + (200 + 90) * random.nextDouble();
     public static int altitude100s = Math.toIntExact(round(altitude / 100) * 100);
+    public static String apiKey = "999dd2f00480836cdfa53b4a11318e0a";
+    public static String invalidApiKey = "12345invalidapikey67890";
+    public static String existingExternalID = "JHB_STAT014";
+    public static double invalidLatitude = 90.76;
+    public static double invalidLongitude = -190.45;
+    public static String stringLatitude = "NotALatitude";
 
 }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="WeatherAPISuite">
+
+    <listeners>
+        <listener class-name="ExtentReports.Listener"></listener>
+    </listeners>
+
+    <test verbose="2" preserve-order="true" name="WeatherAPITests">
+        <classes>
+            <class name="Tests.WeatherAPITests"/>
+        </classes>
+    </test>
+</suite>
+
